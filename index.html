@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ryan ❤️ Maria Letícia</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('fundo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        .overlay-fundo {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .overlay-inicial {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        button {
+            padding: 18px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            background: #ff004c;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 0, 76, 0.5);
+            transition: 0.3s;
+        }
+
+        button:hover { transform: scale(1.05); background: #ff3370; }
+
+        .container {
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.7);
+            min-height: 100vh;
+            display: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        #contador {
+            font-size: 24px;
+            margin: 30px 0;
+            line-height: 1.5;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid rgba(255, 0, 76, 0.4);
+            backdrop-filter: blur(5px);
+        }
+
+        .galeria {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .item-galeria {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s ease-out;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .item-galeria.visivel {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .item-galeria img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            border: 4px solid white;
+        }
+
+        .legenda {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-style: italic;
+            color: #ffb3c6;
+            text-shadow: 1px 1px 4px black;
+            line-height: 1.4;
+            padding: 0 10px;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -50px;
+            font-size: 24px;
+            animation: subir 6s linear infinite;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes subir {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="overlay-fundo"></div>
+
+    <div class="overlay-inicial" id="inicio">
+        <h1>Maria Letícia ❤️</h1>
+        <p>Tenho uma surpresa para você...</p>
+        <br>
+        <button onclick="iniciar()">Abrir nossa história</button>
+    </div>
+
+    <div class="container" id="conteudo">
+        <h1>Ryan ❤️ Maria Letícia</h1>
+        <p>Nossa história começou em:<br> 
+           <strong>17 de maio de 2025 às 21:20</strong>
+        </p>
+
+        <div id="contador"></div>
+
+        <div class="galeria">
+            <div class="item-galeria">
+                <img src="foto1.jpg">
+                <div class="legenda">Seu jeito divertida e brincalhona me encanta e me faz te amar cada vez mais !</div>
+            </div>
+
+            <div class="item-galeria">
+                <img src="foto2.jpg">
+                <div class="legenda">essa foto no museu do amanhã foi em uma das primeiras vezes que veio na minha casa, sempre vai simbolizar esse momento especial !</div>
+            </div>
+
+            <div class="item-galeria">
+                <img src="foto3.jpg">
+                <div class="legenda">Essa viagem foi perfeita !</div>
+            </div>
+
+            <div class="item-galeria">
+                <img src="foto4.jpg">
+                <div class="legenda">Te amo pra todo o sempre meu amor 🤍</div>
+            </div>
+
+            <div class="item-galeria">
+                <img src="foto5.jpg" onerror="this.onerror=null; this.src='foto5.jpeg';">
+                <div class="legenda">pra sempre estaremos juntos 🫶🏼</div>
+            </div>
+
+            <div class="item-galeria">
+                <img src="foto6.jpg">
+                <div class="legenda">Esse momento no estádio foi sensacional e vai ficar marcado para sempre 🫶🏼</div>
+            </div>
+
+            <div class="item-galeria">
+                <img src="foto7.jpg">
+                <div class="legenda">nossa selfie na parme , também amor essa foto , da mesma forma que amor você !</div>
+            </div>
+        </div>
+
+        <div style="margin-top:80px; padding-bottom: 100px;">
+            <p style="font-size: 1.5em; color: #ff004c;">Feliz Dia das Mulheres 🌹</p>
+            <p style="font-size: 1.1em;"><strong>Obrigado por ser quem você é. Eu te amo!</strong></p>
+            <p>— Seu Ryan ❤️</p>
+        </div>
+    </div>
+
+    <audio id="musica" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function iniciar() {
+            document.getElementById("inicio").style.display = "none";
+            document.getElementById("conteudo").style.display = "block";
+            
+            const musica = document.getElementById("musica");
+            musica.play().catch(e => console.log("Música aguardando interação."));
+
+            ativarAnimacaoAoRolar();
+        }
+
+        function ativarAnimacaoAoRolar() {
+            const itens = document.querySelectorAll('.item-galeria');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visivel');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            itens.forEach(item => observer.observe(item));
+        }
+
+        const dataInicio = new Date("May 17, 2025 21:20:00");
+        function atualizarRelogio() {
+            const agora = new Date();
+            const diff = agora - dataInicio;
+
+            const segs = Math.floor(diff / 1000) % 60;
+            const mins = Math.floor(diff / (1000 * 60)) % 60;
+            const horas = Math.floor(diff / (1000 * 60 * 60)) % 24;
+            const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+            document.getElementById("contador").innerHTML = 
+                dias + " dias, " + horas + "h " + mins + "m " + segs + "s<br>vividos com você ❤️";
+        }
+        setInterval(atualizarRelogio, 1000);
+
+        function criarCoracao() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(criarCoracao, 350);
+    </script>
+
+</body>
+</html>
